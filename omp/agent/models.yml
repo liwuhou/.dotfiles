@@ -2,11 +2,11 @@ providers:
   metarouter: &metarouter_base
     baseUrl: https://metarouter-ai.xiaoe-tools.com/api/v1
     api: openai-responses
-    apiKey: '!security find-generic-password -s pi/metarouter -w'
+    apiKey: "!security find-generic-password -s pi/metarouter -w"
     authHeader: true
     models:
-      - id: glm-5.3
-        name: glm-5.3
+      - id: glm-5.4
+        name: glm-5.4
         api: openai-completions
         reasoning: true
         input: [text, image]
@@ -102,8 +102,8 @@ providers:
           reasoningEffortMap:
             high: high
             xhigh: max
-      - id: kimi-k3
-        name: Kimi K3
+      - id: kimi-k3.1-pro
+        name: Kimi K3.1-pro
         api: openai-completions
         reasoning: true
         input: [text, image]
@@ -222,11 +222,11 @@ providers:
           supportsUsageInStreaming: true
   metarouter-primary:
     !!merge <<: *metarouter_base
-    apiKey: '!security find-generic-password -s pi/metarouter -w'
+    apiKey: "!security find-generic-password -s pi/metarouter -w"
   metarouter-anthropic:
     baseUrl: https://metarouter-ai.xiaoe-tools.com/api/anthropic
     api: anthropic-messages
-    apiKey: '!security find-generic-password -s pi/metarouter -w'
+    apiKey: "!security find-generic-password -s pi/metarouter -w"
     authHeader: true
     models:
       - id: claude-opus-4-8

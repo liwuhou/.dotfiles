@@ -1,17 +1,16 @@
 modelRoles:
   slow: openai-codex/gpt-6-astra:max
   plan: openai-codex/gpt-6.1-sol:high
-  advisor: openai-codex/gpt-6-sol:high
+  advisor: openai-codex/gpt-6.1-sol:high
   task: openai-codex/gpt-6-luna:medium
   web: metarouter-primary/deepseek-v4.1-flash
   smol: metarouter-primary/deepseek-v4.1-flash
-  default: metarouter-primary/deepseek-v4.1-flash:max
+  default: metarouter/glm-5.4:max
 modelProviderOrder:
   - openai-codex
   - metarouter
   - metarouter-primary
   - metarouter-anthropic
-  - google-antigravity
 symbolPreset: nerd
 theme:
   dark: dark-one
@@ -53,10 +52,20 @@ tui:
   textSizing: false
   renderMermaid: true
 display:
-  showTokenUsage: true
   cacheMissMarker: true
   pinnedAgents: full
   subagentLivePreview: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 task:
   agentAdvisor:
     task: "on"
@@ -69,7 +78,7 @@ skills:
   enableClaudeProject: true
   showResolvedModelBadge: false
 advisor:
-  enabled: true
+  enabled: false
 memory:
   backend: local
 autolearn:
@@ -98,18 +107,6 @@ retry:
     openai-codex/*:
       - openai-codex/gpt-6-sol:high
       - openai-codex/gpt-6-luna:high
-      - metarouter/deepseek-v4.1-flash:high
-    google-antigravity/claude-opus-4-6:
-      - openai-codex/gpt-6.1-sol:high
-      - openai-codex/gpt-6-sol:high
-      - metarouter/deepseek-v4.1-flash:high
-    google-antigravity/claude-sonnet-4-6:
-      - openai-codex/gpt-6-sol:high
-      - openai-codex/gpt-6-luna:high
-      - metarouter/deepseek-v4.1-flash:high
-    google-antigravity/*:
-      - openai-codex/gpt-6.1-sol:high
-      - openai-codex/gpt-6-sol:high
       - metarouter/deepseek-v4.1-flash:high
     web:
       - web/perplexity
