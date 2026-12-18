@@ -25,7 +25,7 @@ source $ZSH/oh-my-zsh.sh
 alias nvm=fnm
 alias v=nvim
 alias proxy_on="export https_proxy=http://127.0.0.1:7891 http_proxy=http://127.0.0.1:7891 all_proxy=socks5://127.0.0.1:7891"
-alias proxy_off="export http_proxy=''; export https_proxy=''; export all_prosy=''"
+alias proxy_off="export http_proxy=''; export https_proxy=''; export all_proxy=''"
 alias signme="git config --local user.name 'liwuhou' && git config --local user.email 'hugewilliam@foxmail.com'"
 alias rr="nr run"
 alias rb="nr run build"
@@ -42,36 +42,7 @@ alias ompg="omp --config ~/.dotfiles/omp/presets/gpt.yml"
 alias ompk="omp --config ~/.dotfiles/omp/presets/kimi.yml"
 alias ompc="omp --config ~/.dotfiles/omp/presets/cheap.yml"
 
-# 终端内 Codex CLI 也走同一把 key（GUI 版由 LaunchAgent 注入）
-export METAROUTER_API_KEY="$(~/.dotfiles/omp/scripts/metarouter-key.sh 2>/dev/null)"
-
-# 切换 metarouter API key（指针文件 ~/.omp/metarouter-key，新 session 生效）
-ompkey() {
-  local pointer=~/.omp/metarouter-key
-  local -A keys=(default pi/metarouter primary pi/metarouter shupin shupin)
-  if [[ $# -eq 0 ]]; then
-    echo "active: $(cat "$pointer" 2>/dev/null || echo pi/metarouter)"
-    echo "available: ${(k)keys}"
-    return
-  fi
-  local service=${keys[$1]:-$1}
-  local key
-  # 先校验再写指针：写在前面的旧写法在校验失败时会把指针停在无效服务上，
-  # 之后 omp 与每个新 shell 都静默拿到空 key（表现为 omp 完全不可用）。
-  if ! key=$(~/.dotfiles/omp/scripts/metarouter-key.sh "$service" 2>/dev/null) || [[ -z "$key" ]]; then
-    echo "warning: keychain 读取失败: $service（指针文件未改动，仍是 $(cat "$pointer" 2>/dev/null || echo pi/metarouter)）" >&2
-    return 1
-  fi
-  echo "$service" > "$pointer"
-  echo "metarouter key -> $service（omp 新 session 生效）"
-  # 同步兜底文件（0600）：SSH 会话 / 重启后 keychain 未解锁时 omp 靠它取 key
-  local fallback=~/.omp/metarouter-key-value
-  if (umask 077; printf '%s\n%s\n' "$service" "$key" > "$fallback") && chmod 600 "$fallback"; then
-    echo "兜底文件已更新（~/.omp/metarouter-key-value，供 SSH/重启后使用）"
-  fi
-  launchctl setenv METAROUTER_API_KEY "$key" && echo "codex env 已同步（重启 Codex 生效）"
-}
-
+alias agy="agy --dangerously-skip-permissions"
 
 export XIAOE_REGISTRY="http://111.230.199.61:6888/"
 export PATH="$HOME/.local/bin:$PATH"
@@ -88,8 +59,16 @@ esac
 export PATH="$HOME/Opt/mongodb/bin:$HOME/Opt/mongosh/bin:$PATH"
 # mongodb end
 
-# proxy 
-proxy_on
+# proxy：仅当 7891 有代理在监听时自动注入（TUN 模式的机器没有该端口，注入死代理会让 omp 等所有请求 ECONNREFUSED）
+# 端口不通时顺手清掉从父进程继承来的、指向死 7891 的代理变量（旧终端里嵌套 shell 的场景）
+if nc -z -G 1 127.0.0.1 7891 >/dev/null 2>&1; then
+  proxy_on
+else
+  for _v in http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY; do
+    [[ ${(P)_v} == *127.0.0.1:7891* ]] && unset $_v
+  done
+  unset _v
+fi
 
 #rs proxy
 export RUSTUP_DIST_SERVER="https://rsproxy.cn" 
@@ -133,11 +112,7 @@ alias lg="ls -a |grep"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# Added by Windsurf
-export PATH="$HOME/.codeium/windsurf/bin:$PATH"
 
-# Added by Antigravity
-export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
 if (( $+commands[brew] )); then
   zsh_syntax_highlighting_path="$(brew --prefix zsh-syntax-highlighting 2>/dev/null)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
@@ -172,3 +147,10 @@ if [[ -s "$HOME/.gvm/scripts/gvm" ]]; then
   }
 fi
 export ECLI_REGISTRY_URL="https://cli-tool-registry-1252524126.cos.ap-shanghai.myqcloud.com/ecli/registry.yaml"
+
+# Added by CodeBuddy CN - shell command
+export PATH="/Users/awu/.codebuddy/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/awu/.local/bin:$PATH"

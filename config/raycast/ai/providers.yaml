@@ -1,0 +1,167 @@
+# Raycast custom provider, based on providers.template.yaml.
+# Models mirror OMP metarouter-primary.
+# The local proxy reads Keychain service pi/metarouter; no API key is stored here.
+providers:
+- id: metarouter-primary
+  name: MetaRouter Primary
+  base_url: http://127.0.0.1:8787/v1
+  models:
+  - id: glm-5.3
+    name: glm-5.3
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: glm-5.3-flashx
+    name: glm-5.3-flashx
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: deepseek-v4.1-flash
+    name: DeepSeek V4.1 Flash
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: gpt-5.6-terra
+    name: gpt-5.6 Terra
+    context: 1000000
+    abilities:
+      temperature:
+        supported: false
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: gpt-5.6-luna
+    name: gpt-5.6 Luna
+    context: 1000000
+    abilities:
+      temperature:
+        supported: false
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: kimi-k3
+    name: Kimi K3
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: qwen3.8-max
+    name: qwen3.8-max
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: qwen3.7-plus
+    name: qwen3.7-plus
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: qwen3.6-flash
+    name: qwen3.6-flash
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: true
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: true
+  - id: qwen3-coder-plus
+    name: qwen3-coder-plus
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: false
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: false
+  - id: qwen3-coder-flash
+    name: qwen3-coder-flash
+    context: 1000000
+    abilities:
+      temperature:
+        supported: true
+      vision:
+        supported: false
+      system_message:
+        supported: true
+      tools:
+        supported: true
+      reasoning_effort:
+        supported: false
+tools:
+  web_search: raycast
+  read_page: raycast
+  search_images: raycast
+  chart: raycast

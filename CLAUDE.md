@@ -66,8 +66,13 @@ global model config.
 
 ### metarouter key resolution
 
-`omp/agent/models.yml` gets the metarouter key by running
-`omp/scripts/metarouter-key.sh` (`apiKey: '!"$HOME"/…'`), which resolves in
+`omp/agent/models.yml` reads the key straight from the login Keychain:
+`apiKey: '!security find-generic-password -s pi/metarouter -w'`. It omits `-a`,
+so the lookup does not depend on `$USER` (launchd/SSH sessions may leave it
+unset).
+
+Codex CLI uses `omp/scripts/metarouter-key.sh` (exported as
+`METAROUTER_API_KEY` in zshrc, injected by the LaunchAgent), which resolves in
 this order:
 
 1. macOS Keychain, service name from the pointer file `~/.omp/metarouter-key`
@@ -78,10 +83,10 @@ this order:
 
 The fallback exists because the login keychain's unlock state is **per
 session**: an SSH session (or a fresh boot before unlocking) reads nothing
-from the keychain, so omp reports `no API key` and `ompkey` prints
-`keychain 读取失败` even though the key itself is valid. Recognizable
-symptom: omp works in a GUI-session terminal but not over SSH after a
-reboot, while the same key verifies fine against the API.
+from the keychain, so the Codex CLI gets an empty `METAROUTER_API_KEY` and
+`ompkey` prints `keychain 读取失败` even though the key itself is valid.
+OMP does not use the fallback: its direct `security` lookup still needs an
+unlocked keychain, so over SSH it can fail where Codex keeps working.
 
 The script must never depend on `$USER` (with `set -u`, a stripped
 environment aborts and yields an empty key — use `id -un`). Note that
