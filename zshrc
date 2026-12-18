@@ -172,3 +172,19 @@ if [[ -s "$HOME/.gvm/scripts/gvm" ]]; then
   }
 fi
 export ECLI_REGISTRY_URL="https://cli-tool-registry-1252524126.cos.ap-shanghai.myqcloud.com/ecli/registry.yaml"
+
+# fnm
+FNM_PATH="/opt/homebrew/opt/fnm/bin"
+if [ -d "$FNM_PATH" ]; then
+  eval "$(fnm env --shell zsh)"
+fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/leeliu/.local/bin:$PATH"
+
+# CNB CLI
+if [[ -r "$HOME/.cnb_token" ]]; then
+  export CNB_TOKEN="$(tr -d '[:space:]' < "$HOME/.cnb_token")"
+  export CNB_API_ENDPOINT="https://api.cnb.cool"
+fi
